@@ -7,6 +7,7 @@ class CheckoutRoutes implements RouterBase {
   void call() {
     RouterRegister.I.add<CheckoutPage>(
       (extra) => CheckoutPage(data: extra as Map<String, dynamic>?),
+      path: '/checkout',
     );
   }
 }

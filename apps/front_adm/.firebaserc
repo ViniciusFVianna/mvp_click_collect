@@ -1,0 +1,15 @@
+{
+  "projects": {
+    "default": "mega-loja-bc037"
+  },
+  "targets": {
+    "mega-loja-bc037": {
+      "hosting": {
+        "painel": [
+          "megaloja-painel"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}

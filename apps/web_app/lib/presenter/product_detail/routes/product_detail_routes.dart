@@ -8,6 +8,7 @@ class ProductDetailRoutes implements RouterBase {
   void call() {
     RouterRegister.I.add<ProductDetailPage>(
       (extra) => ProductDetailPage(product: extra as ProductModel?),
+      path: '/product-detail',
     );
   }
 }

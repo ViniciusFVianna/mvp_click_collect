@@ -13,7 +13,7 @@ class AppSettings {
 
   static const String defaultBaseUrl = String.fromEnvironment(
     'API_BASE_URL',
-    defaultValue: 'https://services.kvsoftware.com.br/click-collect/',
+    defaultValue: 'https://services.kvsoftware.com.br/click-collect',
   );
 
   static Uri get apiBaseUri {
@@ -22,7 +22,7 @@ class AppSettings {
       return Uri.parse(configuredBaseUrl);
     }
     if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
-      return Uri.parse('https://services.kvsoftware.com.br/click-collect/');
+      return Uri.parse('https://services.kvsoftware.com.br/click-collect');
     }
     return Uri.parse(defaultBaseUrl);
   }

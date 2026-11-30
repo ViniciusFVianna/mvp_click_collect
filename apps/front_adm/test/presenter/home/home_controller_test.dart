@@ -13,11 +13,7 @@ void main() {
     late HomeController controller;
 
     setUp(
-      () => controller = HomeController(
-        getStores: _FakeGetStoresUseCase(),
-        getOrders: _FakeGetOrdersUseCase(),
-      ),
-    );
+      () => controller = HomeController());
 
     test('deve inicializar e carregar a lista de lojas', () async {
       expect(controller.stores.data, isEmpty);

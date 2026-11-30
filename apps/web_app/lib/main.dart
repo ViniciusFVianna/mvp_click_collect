@@ -1,12 +1,10 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:web_app/app/setup.dart';
 
 import 'app/app.dart';
-import 'app/injection/injector.dart';
-import 'app/navigation/router_register.dart';
 
-void main() async {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  Injector.I();
-  RouterRegister.I();
+  await Setup.I();
   runApp(const App());
 }

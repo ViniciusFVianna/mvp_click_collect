@@ -5,6 +5,6 @@ import '../page/auth_page.dart';
 class AuthRoutes implements RouterBase {
   @override
   void call() {
-    RouterRegister.I.add<AuthPage>((_) => const AuthPage());
+    RouterRegister.I.add<AuthPage>((_) => const AuthPage(), path: '/login');
   }
 }

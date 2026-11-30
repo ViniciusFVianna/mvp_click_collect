@@ -5,6 +5,9 @@ import '../page/splash_page.dart';
 class SplashRoutes implements RouterBase {
   @override
   void call() {
-    RouterRegister.I.add<SplashPage>((_) => const SplashPage());
+    RouterRegister.I.add<SplashPage>(
+      (_) => const SplashPage(),
+      path: '/splash',
+    );
   }
 }
