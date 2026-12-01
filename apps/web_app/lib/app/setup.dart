@@ -12,6 +12,6 @@ class Setup {
 
   Future<void> call() async {
     Injector.I();
-    RouterRegister.I();
+    RouterRegister.I.call();
   }
 }

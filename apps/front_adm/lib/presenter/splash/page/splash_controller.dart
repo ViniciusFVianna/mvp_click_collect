@@ -9,6 +9,7 @@ class SplashController {
     isLoaded.setLoading(true);
     await Future.delayed(const Duration(seconds: 2));
     isLoaded.setData(true);
+    isLoaded.setLoading(false);
     AppNavigator.pushReplacement(AuthPage);
   }
 }

@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
+
 import 'router_base.dart';
 import '../../presenter/splash/routes/splash_routes.dart';
 import '../../presenter/auth/routes/auth_routes.dart';
@@ -14,21 +15,30 @@ class RouterRegister {
 
   final List<RouteBase> routes = [];
   final List<RouterBase> routers = [];
+  final Map<Type, String> routePaths = {};
   final GlobalKey<NavigatorState> globalContext = GlobalKey<NavigatorState>();
 
-  GoRouter get router => GoRouter(
-        navigatorKey: globalContext,
-        initialLocation: '/SplashPage',
-        routes: routes,
-      );
+  late final GoRouter router = GoRouter(
+    navigatorKey: globalContext,
+    initialLocation: '/splash',
+    routes: routes,
+    redirect: (_, state) =>
+        routePaths.values.contains(state.uri.path) ? null : '/splash',
+  );
 
-  void add<T>(PageBuilder pageBuilder) {
+  void add<T>(PageBuilder pageBuilder, {required String path}) {
+    routePaths[T] = path;
     routes.add(
-      GoRoute(
-        path: '/$T',
-        builder: (_, state) => pageBuilder(state.extra),
-      ),
+      GoRoute(path: path, builder: (_, state) => pageBuilder(state.extra)),
     );
+  }
+
+  String pathFor(Type page) {
+    final path = routePaths[page];
+    if (path == null) {
+      throw StateError('No route registered for $page');
+    }
+    return path;
   }
 
   void register() {
@@ -40,6 +50,7 @@ class RouterRegister {
   void call() {
     routes.clear();
     routers.clear();
+    routePaths.clear();
     register();
 
     for (var router in routers) {

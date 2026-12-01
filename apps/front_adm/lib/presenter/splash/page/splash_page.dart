@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../design_system/theme/colors/app_colors.dart';
 import 'splash_controller.dart';
 
@@ -10,12 +10,11 @@ class SplashPage extends StatefulWidget {
 }
 
 class _SplashPageState extends State<SplashPage> {
-  late final SplashController controller;
+  final SplashController controller = SplashController();
 
   @override
   void initState() {
     super.initState();
-    controller = SplashController();
     controller.onInit();
   }
 

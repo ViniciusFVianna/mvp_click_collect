@@ -7,6 +7,7 @@ class OrderSuccessRoutes implements RouterBase {
   void call() {
     RouterRegister.I.add<OrderSuccessPage>(
       (extra) => OrderSuccessPage(data: extra as Map<String, dynamic>?),
+      path: '/order-success',
     );
   }
 }

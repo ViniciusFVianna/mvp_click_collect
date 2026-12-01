@@ -8,6 +8,7 @@ class StoreSelectorRoutes implements RouterBase {
   void call() {
     RouterRegister.I.add<StoreSelectorPage>(
       (extra) => StoreSelectorPage(product: extra as ProductModel?),
+      path: '/store-selector',
     );
   }
 }
