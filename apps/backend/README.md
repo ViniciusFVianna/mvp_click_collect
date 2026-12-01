@@ -34,6 +34,26 @@ as credenciais configuradas para o Admin SDK. Ele também grava os perfis de
 usuários definidos no seed no Firestore. Faça login novamente depois de
 executá-lo para receber um token com a verificação atualizada.
 
+Para a conta fictícia de estoque (`mariana.estoque@megaloja.com`), use a opção
+separada:
+
+```sh
+NODE_ENV=development SEED_STOCK_EMAIL_VERIFIED=true npm run seed:users
+```
+
+Ela também só atualiza uma conta que já existe no Firebase Authentication e
+somente em desenvolvimento/teste. Depois, faça login novamente para obter um
+token com a verificação atualizada.
+
+Para a conta de cliente (`vinicius.vianna@email.com`), use:
+
+```sh
+NODE_ENV=development SEED_CLIENT_EMAIL_VERIFIED=true npm run seed:users
+```
+
+Essa opção segue as mesmas restrições: a conta precisa existir no Firebase
+Authentication e o seed deve ser executado apenas em desenvolvimento/teste.
+
 ```http
 POST /api/auth/login
 Content-Type: application/json
