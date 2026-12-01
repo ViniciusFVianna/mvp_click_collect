@@ -56,3 +56,7 @@ sessão atual.
 
 Use HTTPS fora do desenvolvimento local e armazene os tokens de acordo com as
 práticas seguras da plataforma cliente.
+
+As rotas da API são servidas tanto na raiz (por exemplo, `GET /health`) quanto
+sob o prefixo `/click-collect` (por exemplo, `GET /click-collect/health`), para
+deployments cujo proxy encaminha esse prefixo até o backend.
