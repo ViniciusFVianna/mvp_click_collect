@@ -27,5 +27,12 @@ class AppSettings {
     return Uri.parse(defaultBaseUrl);
   }
 
+  static Uri resolveApiUri(Uri baseUri, String path) {
+    final normalizedBaseUri = baseUri.path.endsWith('/')
+        ? baseUri
+        : baseUri.replace(path: '${baseUri.path}/');
+    return normalizedBaseUri.resolve(path);
+  }
+
   static Uri get baseUrlUri => apiBaseUri;
 }

@@ -20,7 +20,7 @@ class StoreDatasourceImpl implements StoreDatasource {
     String? produtoId,
   }) async {
     try {
-      final uri = _baseUri.resolve('/api/stores');
+      final uri = AppSettings.resolveApiUri(_baseUri, 'api/stores');
       final requestUri = cep != null && produtoId != null
           ? uri.replace(queryParameters: {'cep': cep, 'produto_id': produtoId})
           : uri;

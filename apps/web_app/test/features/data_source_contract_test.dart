@@ -8,7 +8,7 @@ import 'package:web_app/share/network/custom_client_http.dart';
 import 'package:web_app/share/network/custom_http_response.dart';
 
 void main() {
-  const baseUri = 'http://localhost:3000';
+  const baseUri = 'http://localhost:3000/click-collect';
 
   test('maps the backend data envelope into products', () async {
     final client = _FakeHttpClient(
@@ -37,7 +37,7 @@ void main() {
 
     expect(result.isSuccess, isTrue);
     expect(result.result.single.id, 'prod-api');
-    expect(client.lastUri?.path, '/api/products');
+    expect(client.lastUri?.path, '/click-collect/api/products');
   });
 
   test('returns an HTTP failure instead of mock products', () async {
@@ -79,7 +79,7 @@ void main() {
     expect(result.result, 'firebase-id-token');
     expect(storage.values['auth_token'], 'firebase-id-token');
     expect(storage.values['refresh_token'], 'firebase-refresh-token');
-    expect(client.lastUri?.path, '/api/auth/login');
+    expect(client.lastUri?.path, '/click-collect/api/auth/login');
   });
 }
 

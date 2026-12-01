@@ -17,7 +17,7 @@ class ProductsDatasourceImpl implements ProductsDatasource {
   Future<Result<List<Map<String, dynamic>>, Exception>> getProducts() async {
     try {
       return HttpResponseParser.asList(
-        await _http.get(_baseUri.resolve('/api/products')),
+        await _http.get(AppSettings.resolveApiUri(_baseUri, 'api/products')),
       );
     } catch (e) {
       errorLog(e.toString(), tag: 'ProductsDatasourceImpl');
@@ -30,7 +30,10 @@ class ProductsDatasourceImpl implements ProductsDatasource {
     String id,
   ) async {
     try {
-      final uri = _baseUri.resolve('/api/products/${Uri.encodeComponent(id)}');
+      final uri = AppSettings.resolveApiUri(
+        _baseUri,
+        'api/products/${Uri.encodeComponent(id)}',
+      );
       return HttpResponseParser.asObject(await _http.get(uri));
     } catch (e) {
       errorLog(e.toString(), tag: 'ProductsDatasourceImpl');

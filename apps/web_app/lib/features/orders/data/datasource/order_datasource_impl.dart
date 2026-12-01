@@ -11,11 +11,9 @@ class OrderDatasourceImpl implements OrderDatasource {
   final CustomClientHttp _http;
   final Uri _baseUri;
 
-  OrderDatasourceImpl({
-    required CustomClientHttp http,
-    Uri? baseUri,
-  })  : _http = http,
-        _baseUri = baseUri ?? AppSettings.apiBaseUri;
+  OrderDatasourceImpl({required CustomClientHttp http, Uri? baseUri})
+    : _http = http,
+      _baseUri = baseUri ?? AppSettings.apiBaseUri;
 
   @override
   Future<Result<Map<String, dynamic>, Exception>> createOrder(
@@ -24,7 +22,7 @@ class OrderDatasourceImpl implements OrderDatasource {
     late final Result<Map<String, dynamic>, Exception> result;
     try {
       final response = await _http.post(
-        _baseUri.resolve('/api/orders'),
+        AppSettings.resolveApiUri(_baseUri, 'api/orders'),
         body: params.toMap(),
       );
       final parsed = HttpResponseParser.asObject(response);

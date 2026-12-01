@@ -21,7 +21,7 @@ class OrderDatasourceImpl implements OrderDatasource {
     late final Result<Map<String, dynamic>, Exception> result;
     try {
       final response = await _http.post(
-        _baseUri.resolve('/api/orders'),
+        AppSettings.resolveApiUri(_baseUri, 'api/orders'),
         body: params.toMap(),
       );
       final parsed = HttpResponseParser.asObject(response);

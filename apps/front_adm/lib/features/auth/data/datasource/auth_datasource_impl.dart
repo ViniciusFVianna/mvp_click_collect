@@ -20,7 +20,7 @@ class AuthDatasourceImpl implements AuthDatasource {
   ) async {
     try {
       final response = await _http.post(
-        _baseUri.resolve('/api/auth/login'),
+        AppSettings.resolveApiUri(_baseUri, 'api/auth/login'),
         body: {'email': email, 'password': password},
       );
       return HttpResponseParser.asObject(response);

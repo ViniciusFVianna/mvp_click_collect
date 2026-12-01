@@ -10,17 +10,15 @@ class ProductDatasourceImpl implements ProductDatasource {
   final CustomClientHttp _http;
   final Uri _baseUri;
 
-  ProductDatasourceImpl({
-    required CustomClientHttp http,
-    Uri? baseUri,
-  })  : _http = http,
-        _baseUri = baseUri ?? AppSettings.apiBaseUri;
+  ProductDatasourceImpl({required CustomClientHttp http, Uri? baseUri})
+    : _http = http,
+      _baseUri = baseUri ?? AppSettings.apiBaseUri;
 
   @override
   Future<Result<List<Map<String, dynamic>>, Exception>> getProducts() async {
     try {
       return HttpResponseParser.asList(
-        await _http.get(_baseUri.resolve('/api/products')),
+        await _http.get(AppSettings.resolveApiUri(_baseUri, 'api/products')),
       );
     } catch (error) {
       errorLog(error.toString(), tag: 'ProductDatasourceImpl.getProducts');
@@ -33,7 +31,10 @@ class ProductDatasourceImpl implements ProductDatasource {
     String id,
   ) async {
     try {
-      final uri = _baseUri.resolve('/api/products/${Uri.encodeComponent(id)}');
+      final uri = AppSettings.resolveApiUri(
+        _baseUri,
+        'api/products/${Uri.encodeComponent(id)}',
+      );
       return HttpResponseParser.asObject(await _http.get(uri));
     } catch (error) {
       errorLog(error.toString(), tag: 'ProductDatasourceImpl.getProductById');
